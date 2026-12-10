@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/CAEF/manual/reproduce/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Reproducing the results - CAEF documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Reproducing the results";
+        var mkdocs_page_input_path = "reproduce.md";
+        var mkdocs_page_url = "/CAEF/manual/reproduce/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CAEF documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Reproducing the results</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-download-the-data">1. Download the data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-features">2. Features</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-excluded-peer-hub-imagenet-images">3. Excluded PEER Hub ImageNet images</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-component-classifiers-and-image-level-baselines">4. Component classifiers and image-level baselines</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-nested-leave-one-earthquake-out-evaluation">5. Nested leave-one-earthquake-out evaluation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-statistical-tests">6. Statistical tests</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#retrain-the-deployment-model">Retrain the deployment model</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CAEF documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Reproducing the results</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../method/" class="btn btn-neutral float-left" title="Method"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../data/" class="btn btn-neutral float-right" title="Data and released files">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="reproducing-the-results">Reproducing the results</h1>
+<p>The scripts in <code>release/code/scripts</code> reproduce the evaluation of CAEF from the public data. Every command below is run
+from <code>release/code</code> with the environment of <a href="../installation/">Installation</a>. The predictions of CAEF and the overlap
+audit results in <a href="../data/#downloads">Downloads</a> allow the main results to be checked without a rerun.</p>
+<h2 id="1-download-the-data">1. Download the data</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Source</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Düzce 1999, Bingöl 2003, Pisco 2007, and Haiti 2010 surveys</td>
+<td><a href="https://doi.org/10.7277/ACX0-DG18">DataCenterHub 454</a></td>
+<td><code>$CAEF_SURVEY_ROOT/data/bags/454_bag_*</code></td>
+</tr>
+<tr>
+<td>Gorkha 2015 survey</td>
+<td><a href="https://doi.org/10.7277/Z82F-0728">DataCenterHub 537</a></td>
+<td><code>$CAEF_SURVEY_ROOT/data/bags/537_bag_*</code></td>
+</tr>
+<tr>
+<td>Ecuador 2016 survey</td>
+<td><a href="https://doi.org/10.7277/ZFK0-Q384">DataCenterHub 535</a></td>
+<td><code>$CAEF_SURVEY_ROOT/data/bags/535_bag_*</code></td>
+</tr>
+<tr>
+<td>Meinong 2016 survey</td>
+<td><a href="https://doi.org/10.7277/P1TB-XC21">DataCenterHub 534</a></td>
+<td><code>$CAEF_SURVEY_ROOT/data/bags/534_bag_*</code></td>
+</tr>
+<tr>
+<td>PEER Hub ImageNet tasks 1 to 8</td>
+<td><a href="https://apps.peer.berkeley.edu/phi-net/">PEER Hub ImageNet</a></td>
+<td><code>release/data/raw</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each DataCenterHub survey is downloaded as a BagIt archive from its dataset page and extracted. The photograph list in
+<code>release/data/photos.csv</code> refers to the bag folder names of the downloads used in this study. The helper script links the
+extracted bags under the expected names, whatever their download date.</p>
+<pre class="highlight"><code class="language-bash">export CAEF_SURVEY_ROOT=/path/to/survey_data
+python scripts/link_bags.py /path/to/extracted_bags</code></pre>
+<p>PEER Hub ImageNet is placed as the released NumPy files, for instance <code>task7_X_train.npy</code> and <code>task7_y_train.npy</code>, anywhere
+below <code>release/data/raw</code>.</p>
+<h2 id="2-features">2. Features</h2>
+<pre class="highlight"><code class="language-bash">python scripts/merge_phinet.py
+python scripts/probe_features.py
+python scripts/extract_views.py</code></pre>
+<p><code>merge_phinet.py</code> merges identical PEER Hub ImageNet images across tasks, <code>probe_features.py</code> encodes the PEER Hub ImageNet
+images, and <code>extract_views.py</code> encodes the 27,553 reconnaissance photographs (whole photograph with four quadrants).</p>
+<h2 id="3-excluded-peer-hub-imagenet-images">3. Excluded PEER Hub ImageNet images</h2>
+<pre class="highlight"><code class="language-bash">mkdir -p ../results/leakage
+cp ../audit/exclude_hashes.json ../audit/event_exclusion.json ../results/leakage/</code></pre>
+<p>The overlap audit removed 55 PEER Hub ImageNet images from training (<code>exclude_hashes.json</code>). The file <code>event_exclusion.json</code>
+lists the PEER Hub ImageNet images attributed to each of the seven earthquakes, excluded when that earthquake is withheld.</p>
+<h2 id="4-component-classifiers-and-image-level-baselines">4. Component classifiers and image-level baselines</h2>
+<pre class="highlight"><code class="language-bash">python scripts/fit_transfer.py
+python scripts/fit_transfer_folds.py
+python scripts/run_phinet_cnn.py --arch resnet50
+python scripts/run_phinet_cnn.py --arch vitb16</code></pre>
+<p><code>fit_transfer.py</code> trains the six component classifiers on all audited images, and <code>fit_transfer_folds.py</code> trains the damage
+level classifiers without the images attributed to each test earthquake. <code>run_phinet_cnn.py</code> fine tunes the ResNet-50 and
+ViT-B/16 baselines on PEER Hub ImageNet.</p>
+<h2 id="5-nested-leave-one-earthquake-out-evaluation">5. Nested leave-one-earthquake-out evaluation</h2>
+<pre class="highlight"><code class="language-bash">python scripts/nested.py anchor
+for e in Duzce1999 Bingol2003 Pisco2007 Haiti2010 Nepal2015 Ecuador2016 Taiwan2016; do
+  for k in 0 1 2 3; do python scripts/nested.py inner $e $k; done
+done
+python scripts/nested.py select
+for e in Duzce1999 Bingol2003 Pisco2007 Haiti2010 Nepal2015 Ecuador2016 Taiwan2016; do
+  python scripts/nested.py final $e mil
+  python scripts/nested.py final $e caef
+done
+python scripts/nested.py merge</code></pre>
+<p><code>anchor</code> selects the quantile level of each fold, <code>inner</code> trains the MIL models of one grid configuration in the inner
+cross-validation, <code>select</code> chooses the settings of every model, <code>final</code> trains the selected models with five seeds, and
+<code>merge</code> writes the predictions with the scores to <code>results/nested/final</code>.
+The inner search of one test earthquake took about one hour on an NVIDIA RTX PRO 6000 GPU.</p>
+<h2 id="6-statistical-tests">6. Statistical tests</h2>
+<pre class="highlight"><code class="language-bash">python scripts/compare.py --tag nested/final --fields dmg_rc
+python scripts/compare.py --tag nested/final --fields dmg_rc --metric rps
+python scripts/compare.py --tag nested/final --fields dmg_rc --metric qwk_event
+python scripts/compare.py --tag nested/final --fields dmg_rc --family ablations</code></pre>
+<p><code>compare.py</code> runs the paired bootstrap stratified by earthquake with 10,000 resamples. The Holm adjustment covers the models in
+<code>results/nested/final</code>.</p>
+<h2 id="retrain-the-deployment-model">Retrain the deployment model</h2>
+<pre class="highlight"><code class="language-bash">python scripts/train_deploy.py</code></pre>
+<p>The script retrains the five supervised MIL branches of the deployment model on all seven surveys with the settings in
+<code>release/model/config.json</code> and writes the weights to <code>release/model</code>. The settings were selected by leave-one-earthquake-out
+cross-validation over the seven surveys.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../method/" class="btn btn-neutral float-left" title="Method"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../data/" class="btn btn-neutral float-right" title="Data and released files">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../method/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../data/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

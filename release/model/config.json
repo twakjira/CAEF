@@ -1,0 +1,16 @@
+{
+ "quantile_level": 0.7,
+ "fusion_weight": 0.5,
+ "mil_model": "maxpool",
+ "width": 128,
+ "epochs": 15,
+ "dropout": 0.1,
+ "seeds": 5,
+ "test_max_photos": 256,
+ "document_threshold": 0.3,
+ "document_role": "document",
+ "dino": "vit_large_patch14_reg4_dinov2.lvd142m",
+ "dino_size": 224,
+ "siglip": "google/siglip-so400m-patch14-384",
+ "siglip_size": 384
+}

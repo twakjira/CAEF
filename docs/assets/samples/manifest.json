@@ -1,0 +1,803 @@
+[
+ {
+  "tag": "Duzce1999",
+  "label": "Düzce 1999",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 16,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.0,
+     0.001,
+     0.023,
+     0.976
+    ],
+    "img": "assets/samples/Duzce1999_3_img.jpg",
+    "thumb": "assets/samples/Duzce1999_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Duzce1999_3_k1.jpg",
+     "k2": "assets/samples/Duzce1999_3_k2.jpg",
+     "k3": "assets/samples/Duzce1999_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 0.996,
+      "caef": 0.999
+     },
+     "k3": {
+      "anchor": 0.916,
+      "caef": 0.976
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 22,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.085,
+     0.226,
+     0.527,
+     0.163
+    ],
+    "img": "assets/samples/Duzce1999_2_img.jpg",
+    "thumb": "assets/samples/Duzce1999_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Duzce1999_2_k1.jpg",
+     "k2": "assets/samples/Duzce1999_2_k2.jpg",
+     "k3": "assets/samples/Duzce1999_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.917,
+      "caef": 0.915
+     },
+     "k2": {
+      "anchor": 0.691,
+      "caef": 0.689
+     },
+     "k3": {
+      "anchor": 0.248,
+      "caef": 0.163
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 5,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.373,
+     0.486,
+     0.074,
+     0.067
+    ],
+    "img": "assets/samples/Duzce1999_1_img.jpg",
+    "thumb": "assets/samples/Duzce1999_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Duzce1999_1_k1.jpg",
+     "k2": "assets/samples/Duzce1999_1_k2.jpg",
+     "k3": "assets/samples/Duzce1999_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.706,
+      "caef": 0.627
+     },
+     "k2": {
+      "anchor": 0.317,
+      "caef": 0.141
+     },
+     "k3": {
+      "anchor": 0.165,
+      "caef": 0.067
+     }
+    }
+   }
+  ]
+ },
+ {
+  "tag": "Bingol2003",
+  "label": "Bingöl 2003",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 18,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.0,
+     0.0,
+     0.003,
+     0.997
+    ],
+    "img": "assets/samples/Bingol2003_3_img.jpg",
+    "thumb": "assets/samples/Bingol2003_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Bingol2003_3_k1.jpg",
+     "k2": "assets/samples/Bingol2003_3_k2.jpg",
+     "k3": "assets/samples/Bingol2003_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k3": {
+      "anchor": 0.987,
+      "caef": 0.997
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 14,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.013,
+     0.879,
+     0.088,
+     0.02
+    ],
+    "img": "assets/samples/Bingol2003_1_img.jpg",
+    "thumb": "assets/samples/Bingol2003_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Bingol2003_1_k1.jpg",
+     "k2": "assets/samples/Bingol2003_1_k2.jpg",
+     "k3": "assets/samples/Bingol2003_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.993,
+      "caef": 0.987
+     },
+     "k2": {
+      "anchor": 0.287,
+      "caef": 0.108
+     },
+     "k3": {
+      "anchor": 0.055,
+      "caef": 0.02
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 37,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.0,
+     0.089,
+     0.649,
+     0.261
+    ],
+    "img": "assets/samples/Bingol2003_2_img.jpg",
+    "thumb": "assets/samples/Bingol2003_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Bingol2003_2_k1.jpg",
+     "k2": "assets/samples/Bingol2003_2_k2.jpg",
+     "k3": "assets/samples/Bingol2003_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.999,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 0.924,
+      "caef": 0.91
+     },
+     "k3": {
+      "anchor": 0.457,
+      "caef": 0.261
+     }
+    }
+   }
+  ]
+ },
+ {
+  "tag": "Pisco2007",
+  "label": "Pisco 2007",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 38,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.001,
+     0.002,
+     0.007,
+     0.991
+    ],
+    "img": "assets/samples/Pisco2007_3_img.jpg",
+    "thumb": "assets/samples/Pisco2007_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Pisco2007_3_k1.jpg",
+     "k2": "assets/samples/Pisco2007_3_k2.jpg",
+     "k3": "assets/samples/Pisco2007_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.999,
+      "caef": 0.999
+     },
+     "k2": {
+      "anchor": 0.99,
+      "caef": 0.997
+     },
+     "k3": {
+      "anchor": 0.939,
+      "caef": 0.991
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 32,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.077,
+     0.71,
+     0.154,
+     0.058
+    ],
+    "img": "assets/samples/Pisco2007_1_img.jpg",
+    "thumb": "assets/samples/Pisco2007_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Pisco2007_1_k1.jpg",
+     "k2": "assets/samples/Pisco2007_1_k2.jpg",
+     "k3": "assets/samples/Pisco2007_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.929,
+      "caef": 0.923
+     },
+     "k2": {
+      "anchor": 0.452,
+      "caef": 0.212
+     },
+     "k3": {
+      "anchor": 0.3,
+      "caef": 0.058
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 11,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.023,
+     0.028,
+     0.594,
+     0.355
+    ],
+    "img": "assets/samples/Pisco2007_2_img.jpg",
+    "thumb": "assets/samples/Pisco2007_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Pisco2007_2_k1.jpg",
+     "k2": "assets/samples/Pisco2007_2_k2.jpg",
+     "k3": "assets/samples/Pisco2007_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.974,
+      "caef": 0.977
+     },
+     "k2": {
+      "anchor": 0.964,
+      "caef": 0.949
+     },
+     "k3": {
+      "anchor": 0.585,
+      "caef": 0.355
+     }
+    }
+   }
+  ]
+ },
+ {
+  "tag": "Haiti2010",
+  "label": "Haiti 2010",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 15,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.0,
+     0.0,
+     0.004,
+     0.996
+    ],
+    "img": "assets/samples/Haiti2010_3_img.jpg",
+    "thumb": "assets/samples/Haiti2010_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Haiti2010_3_k1.jpg",
+     "k2": "assets/samples/Haiti2010_3_k2.jpg",
+     "k3": "assets/samples/Haiti2010_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k3": {
+      "anchor": 0.984,
+      "caef": 0.996
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 22,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.025,
+     0.847,
+     0.095,
+     0.033
+    ],
+    "img": "assets/samples/Haiti2010_1_img.jpg",
+    "thumb": "assets/samples/Haiti2010_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Haiti2010_1_k1.jpg",
+     "k2": "assets/samples/Haiti2010_1_k2.jpg",
+     "k3": "assets/samples/Haiti2010_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.988,
+      "caef": 0.975
+     },
+     "k2": {
+      "anchor": 0.451,
+      "caef": 0.128
+     },
+     "k3": {
+      "anchor": 0.158,
+      "caef": 0.033
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 6,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.002,
+     0.141,
+     0.664,
+     0.193
+    ],
+    "img": "assets/samples/Haiti2010_2_img.jpg",
+    "thumb": "assets/samples/Haiti2010_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Haiti2010_2_k1.jpg",
+     "k2": "assets/samples/Haiti2010_2_k2.jpg",
+     "k3": "assets/samples/Haiti2010_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.998,
+      "caef": 0.998
+     },
+     "k2": {
+      "anchor": 0.929,
+      "caef": 0.857
+     },
+     "k3": {
+      "anchor": 0.448,
+      "caef": 0.193
+     }
+    }
+   },
+   {
+    "name": "None damage",
+    "n": 25,
+    "recorded": "None",
+    "predicted": "None",
+    "probs": [
+     0.551,
+     0.326,
+     0.098,
+     0.025
+    ],
+    "img": "assets/samples/Haiti2010_0_img.jpg",
+    "thumb": "assets/samples/Haiti2010_0_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Haiti2010_0_k1.jpg",
+     "k2": "assets/samples/Haiti2010_0_k2.jpg",
+     "k3": "assets/samples/Haiti2010_0_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.533,
+      "caef": 0.449
+     },
+     "k2": {
+      "anchor": 0.269,
+      "caef": 0.123
+     },
+     "k3": {
+      "anchor": 0.086,
+      "caef": 0.025
+     }
+    }
+   }
+  ]
+ },
+ {
+  "tag": "Nepal2015",
+  "label": "Gorkha 2015",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 9,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.0,
+     0.0,
+     0.001,
+     0.998
+    ],
+    "img": "assets/samples/Nepal2015_3_img.jpg",
+    "thumb": "assets/samples/Nepal2015_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Nepal2015_3_k1.jpg",
+     "k2": "assets/samples/Nepal2015_3_k2.jpg",
+     "k3": "assets/samples/Nepal2015_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.999,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 0.997,
+      "caef": 0.999
+     },
+     "k3": {
+      "anchor": 0.984,
+      "caef": 0.998
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 87,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.076,
+     0.883,
+     0.026,
+     0.015
+    ],
+    "img": "assets/samples/Nepal2015_1_img.jpg",
+    "thumb": "assets/samples/Nepal2015_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Nepal2015_1_k1.jpg",
+     "k2": "assets/samples/Nepal2015_1_k2.jpg",
+     "k3": "assets/samples/Nepal2015_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.933,
+      "caef": 0.924
+     },
+     "k2": {
+      "anchor": 0.154,
+      "caef": 0.041
+     },
+     "k3": {
+      "anchor": 0.031,
+      "caef": 0.015
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 17,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.001,
+     0.156,
+     0.762,
+     0.082
+    ],
+    "img": "assets/samples/Nepal2015_2_img.jpg",
+    "thumb": "assets/samples/Nepal2015_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Nepal2015_2_k1.jpg",
+     "k2": "assets/samples/Nepal2015_2_k2.jpg",
+     "k3": "assets/samples/Nepal2015_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.999,
+      "caef": 0.999
+     },
+     "k2": {
+      "anchor": 0.893,
+      "caef": 0.844
+     },
+     "k3": {
+      "anchor": 0.319,
+      "caef": 0.082
+     }
+    }
+   }
+  ]
+ },
+ {
+  "tag": "Ecuador2016",
+  "label": "Ecuador 2016",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 12,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.0,
+     0.0,
+     0.003,
+     0.996
+    ],
+    "img": "assets/samples/Ecuador2016_3_img.jpg",
+    "thumb": "assets/samples/Ecuador2016_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Ecuador2016_3_k1.jpg",
+     "k2": "assets/samples/Ecuador2016_3_k2.jpg",
+     "k3": "assets/samples/Ecuador2016_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k3": {
+      "anchor": 0.986,
+      "caef": 0.996
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 6,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.017,
+     0.919,
+     0.057,
+     0.007
+    ],
+    "img": "assets/samples/Ecuador2016_1_img.jpg",
+    "thumb": "assets/samples/Ecuador2016_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Ecuador2016_1_k1.jpg",
+     "k2": "assets/samples/Ecuador2016_1_k2.jpg",
+     "k3": "assets/samples/Ecuador2016_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.989,
+      "caef": 0.983
+     },
+     "k2": {
+      "anchor": 0.26,
+      "caef": 0.064
+     },
+     "k3": {
+      "anchor": 0.029,
+      "caef": 0.007
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 40,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.003,
+     0.139,
+     0.541,
+     0.317
+    ],
+    "img": "assets/samples/Ecuador2016_2_img.jpg",
+    "thumb": "assets/samples/Ecuador2016_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Ecuador2016_2_k1.jpg",
+     "k2": "assets/samples/Ecuador2016_2_k2.jpg",
+     "k3": "assets/samples/Ecuador2016_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.996,
+      "caef": 0.997
+     },
+     "k2": {
+      "anchor": 0.774,
+      "caef": 0.858
+     },
+     "k3": {
+      "anchor": 0.307,
+      "caef": 0.317
+     }
+    }
+   }
+  ]
+ },
+ {
+  "tag": "Taiwan2016",
+  "label": "Meinong 2016",
+  "items": [
+   {
+    "name": "Severe damage",
+    "n": 150,
+    "recorded": "Severe",
+    "predicted": "Severe",
+    "probs": [
+     0.0,
+     0.002,
+     0.043,
+     0.955
+    ],
+    "img": "assets/samples/Taiwan2016_3_img.jpg",
+    "thumb": "assets/samples/Taiwan2016_3_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Taiwan2016_3_k1.jpg",
+     "k2": "assets/samples/Taiwan2016_3_k2.jpg",
+     "k3": "assets/samples/Taiwan2016_3_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 1.0,
+      "caef": 1.0
+     },
+     "k2": {
+      "anchor": 0.982,
+      "caef": 0.998
+     },
+     "k3": {
+      "anchor": 0.725,
+      "caef": 0.955
+     }
+    }
+   },
+   {
+    "name": "Light damage",
+    "n": 88,
+    "recorded": "Light",
+    "predicted": "Light",
+    "probs": [
+     0.013,
+     0.89,
+     0.087,
+     0.009
+    ],
+    "img": "assets/samples/Taiwan2016_1_img.jpg",
+    "thumb": "assets/samples/Taiwan2016_1_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Taiwan2016_1_k1.jpg",
+     "k2": "assets/samples/Taiwan2016_1_k2.jpg",
+     "k3": "assets/samples/Taiwan2016_1_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.993,
+      "caef": 0.987
+     },
+     "k2": {
+      "anchor": 0.159,
+      "caef": 0.096
+     },
+     "k3": {
+      "anchor": 0.021,
+      "caef": 0.009
+     }
+    }
+   },
+   {
+    "name": "None damage",
+    "n": 60,
+    "recorded": "None",
+    "predicted": "None",
+    "probs": [
+     0.882,
+     0.073,
+     0.027,
+     0.018
+    ],
+    "img": "assets/samples/Taiwan2016_0_img.jpg",
+    "thumb": "assets/samples/Taiwan2016_0_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Taiwan2016_0_k1.jpg",
+     "k2": "assets/samples/Taiwan2016_0_k2.jpg",
+     "k3": "assets/samples/Taiwan2016_0_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.249,
+      "caef": 0.118
+     },
+     "k2": {
+      "anchor": 0.08,
+      "caef": 0.045
+     },
+     "k3": {
+      "anchor": 0.026,
+      "caef": 0.018
+     }
+    }
+   },
+   {
+    "name": "Moderate damage",
+    "n": 296,
+    "recorded": "Moderate",
+    "predicted": "Moderate",
+    "probs": [
+     0.003,
+     0.319,
+     0.552,
+     0.126
+    ],
+    "img": "assets/samples/Taiwan2016_2_img.jpg",
+    "thumb": "assets/samples/Taiwan2016_2_thumb.jpg",
+    "frames": {
+     "k1": "assets/samples/Taiwan2016_2_k1.jpg",
+     "k2": "assets/samples/Taiwan2016_2_k2.jpg",
+     "k3": "assets/samples/Taiwan2016_2_k3.jpg"
+    },
+    "stats": {
+     "k1": {
+      "anchor": 0.996,
+      "caef": 0.997
+     },
+     "k2": {
+      "anchor": 0.554,
+      "caef": 0.678
+     },
+     "k3": {
+      "anchor": 0.095,
+      "caef": 0.126
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAEF: Multiple-instance learning anchored to component damage knowledge for structural damage grading of reinforced concrete buildings across earthquakes</title>
+<meta name="description" content="CAEF grades the structural damage of buildings from reconnaissance photographs by anchoring the predicted grades of each earthquake to component damage knowledge transferred from PEER Hub ImageNet.">
+<meta name="author" content="Tadesse G. Wakjira, Hana L. Goshu">
+<meta name="keywords" content="post earthquake reconnaissance, structural damage grading, multiple-instance learning, transfer learning, PEER Hub ImageNet, dataset shift, ordinal classification, AI4RISE Lab">
+<link rel="canonical" href="https://twakjira.github.io/CAEF/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CAEF: Multiple-instance learning anchored to component damage knowledge for structural damage grading of reinforced concrete buildings across earthquakes">
+<meta property="og:description" content="CAEF grades the structural damage of buildings from reconnaissance photographs by anchoring the predicted grades of each earthquake to component damage knowledge transferred from PEER Hub ImageNet.">
+<meta property="og:url" content="https://twakjira.github.io/CAEF/">
+<meta property="og:image" content="https://twakjira.github.io/CAEF/assets/fig01_architecture.jpg">
+<meta property="og:site_name" content="CAEF">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAEF: structural damage grading of reinforced concrete buildings across earthquakes">
+<meta name="twitter:description" content="CAEF grades the structural damage of buildings from reconnaissance photographs by anchoring the predicted grades of each earthquake to component damage knowledge transferred from PEER Hub ImageNet.">
+<meta name="twitter:image" content="https://twakjira.github.io/CAEF/assets/fig01_architecture.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand"><span>CA</span>EF</span>
+    <a class="navlink" href="#abstract">Abstract</a>
+    <a class="navlink" href="#method">Method</a>
+    <a class="navlink" href="#results">Results</a>
+    <a class="navlink" href="#explore">Explore</a>
+    <a class="navlink" href="#data">Data</a>
+    <a class="navlink" href="#code">Code</a>
+    <a class="navlink" href="#citation">Citation</a>
+  </div>
+</nav>
+
+<div class="section title-section fadein">
+  <h1 class="project-title">
+    <span class="accent">CAEF</span>: Multiple-instance learning anchored to component damage knowledge for structural damage grading of reinforced concrete buildings across earthquakes
+  </h1>
+  <div class="authors">
+    <a href="https://www.ai4riselab.com" target="_blank" rel="noopener">Tadesse G. Wakjira</a><sup>1</sup>,&nbsp;
+    <a href="https://hanagoshu.com" target="_blank" rel="noopener">Hana L. Goshu</a><sup>2</sup>
+  </div>
+  <div class="affiliations">
+    <span><sup>1</sup>Kennesaw State University</span>
+    <span><sup>2</sup>The Hong Kong Polytechnic University</span>
+  </div>
+  <div class="buttons-row">
+    <a class="pill pill-paper pill-disabled" href="#" onclick="return false;"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper</a>
+    <a class="pill pill-method" href="#method"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Method</a>
+    <a class="pill pill-method" href="#explore"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Explore</a>
+    <a class="pill pill-code" href="https://github.com/twakjira/CAEF"><svg class="pill-icon" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+    <a class="pill pill-method" href="manual/"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Docs</a>
+    <a class="pill pill-data" href="#data"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>Data</a>
+  </div>
+</div>
+
+<div class="section reveal" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract-text">
+    Engineers grade the structural damage of every surveyed building, while models trained on previous surveys inherit the grade distribution of those surveys. CAEF anchors the predicted grades of each earthquake to component damage knowledge transferred from PEER Hub ImageNet and adds a multiple-instance learning branch that ranks the buildings within each earthquake. In leave-one-earthquake-out evaluation on 724 graded buildings from seven earthquakes, with the PEER Hub ImageNet images attributed to each test earthquake excluded from training, CAEF achieved a significantly higher quadratic weighted kappa than all 23 baseline models and reduced the grading error by at least 15.4%.
+  </p>
+  <div class="metric-row">
+    <div class="metric-card primary"><div class="label">Quadratic weighted kappa</div><div class="value">0.696</div></div>
+    <div class="metric-card"><div class="label">Lower grading error than every baseline model</div><div class="value">15.4%</div></div>
+    <div class="metric-card"><div class="label">Lower ranked probability score</div><div class="value">10.1%</div></div>
+    <div class="metric-card accent-green"><div class="label">Mean QWK within earthquakes</div><div class="value">0.620</div></div>
+  </div>
+</div>
+
+<div class="section reveal" id="method">
+  <h2>Method</h2>
+  <figure class="architecture">
+    <img src="assets/fig01_architecture.jpg" alt="Architecture of CAEF with the fixed image encoders, the anchored transfer branch, the supervised MIL branch shown with max pooling, the event centering, and the fused grade probabilities of one building.">
+    <p class="caption">Architecture of CAEF, with the outputs of an example building.</p>
+  </figure>
+  <div class="module-list">
+    <p><strong>M1. Component evidence.</strong> Linear classifiers on fixed DINOv2 and SigLIP features predict the PEER Hub ImageNet damage level of every photograph.</p>
+    <p><strong>M2. Anchored transfer branch.</strong> A quantile above the median of the photograph exceedance probabilities gives the anchored logits of a building.</p>
+    <p><strong>M3. Supervised MIL branch.</strong> A multiple-instance learning model, selected among six for each test earthquake and trained on the graded buildings of other earthquakes, ranks the buildings.</p>
+    <p><strong>M4. Event centering.</strong> The mean supervised logit of each earthquake is subtracted before the supervised logits are added to the anchored logits.</p>
+    <p><strong>M5. Ordinal output.</strong> The fused logits are sorted into monotone exceedance probabilities, and the predicted grade is the median of the grade distribution.</p>
+  </div>
+</div>
+
+<div class="section reveal" id="results">
+  <h2>Results</h2>
+  <p class="lead">The table presents the results of CAEF and the ten of the 23 baseline models with the highest QWK. (T) marks transferred
+    evidence, and (EM) marks prior adjustment. Every difference from CAEF is significant.</p>
+  <div class="table-wrap">
+    <table data-sortable data-lower="2">
+      <thead><tr><th>Model</th><th>QWK</th><th>Ranked probability score</th><th>Error reduction (%)</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>CAEF</td><td>0.696</td><td>0.135</td><td>N/A</td></tr>
+        <tr><td>CLAM-SB (EM)</td><td>0.641</td><td>0.152</td><td>15.4</td></tr>
+        <tr><td>CLAM-SB</td><td>0.623</td><td>0.150</td><td>19.4</td></tr>
+        <tr><td>φ-Net probe</td><td>0.616</td><td>0.150</td><td>20.8</td></tr>
+        <tr><td>Gated attention MIL (EM)</td><td>0.615</td><td>0.156</td><td>21.0</td></tr>
+        <tr><td>Gated attention MIL</td><td>0.607</td><td>0.157</td><td>22.6</td></tr>
+        <tr><td>CLAM-SB (T)</td><td>0.606</td><td>0.158</td><td>22.9</td></tr>
+        <tr><td>Gated attention MIL (T)</td><td>0.605</td><td>0.162</td><td>23.0</td></tr>
+        <tr><td>Max pooling (T)</td><td>0.596</td><td>0.166</td><td>24.7</td></tr>
+        <tr><td>DSMIL (EM)</td><td>0.594</td><td>0.173</td><td>25.0</td></tr>
+        <tr><td>DSMIL (T)</td><td>0.589</td><td>0.163</td><td>26.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lead">On the 2023 Türkiye survey, evaluated without any setting selected on the survey, CAEF achieved the highest QWK
+    among the 24 models (0.661).</p>
+  <div class="results-subhead">Ablation analysis</div>
+  <div class="table-wrap">
+    <table data-sortable>
+      <thead><tr><th>Model</th><th>QWK</th><th>Error increase (%)</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>CAEF</td><td>0.696</td><td>N/A</td></tr>
+        <tr><td>Without the supervised MIL branch</td><td>0.654</td><td>13.8</td></tr>
+        <tr><td>Median instead of the selected quantile</td><td>0.660</td><td>11.9</td></tr>
+        <tr><td>Maximum instead of the selected quantile</td><td>0.493</td><td>66.7</td></tr>
+        <tr><td>Without the anchored transfer branch</td><td>0.633</td><td>20.7</td></tr>
+        <tr><td>Training grade shares instead of the anchored logits</td><td>0.583</td><td>37.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section wide reveal" id="explore">
+  <h2>Explore the predictions</h2>
+  <p class="lead">Select an earthquake and a building, drag the divider to compare photographs with their
+    <span class="nowrap">&phi;-Net</span> evidence, or cycle the thresholds.</p>
+  <div class="viewer" id="viewer">
+    <div class="viewer-bar">
+      <div class="frame-tabs" id="dtabs"></div>
+      <span class="viewer-spacer"></span>
+      <div class="frame-tabs" id="ftabs"></div>
+      <button class="tab play" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="playtxt">Cycle thresholds</span></button>
+    </div>
+    <div class="viewer-stage">
+      <div class="stage-frame" id="stage">
+        <img id="base" alt="photographs of the building">
+        <img id="top" class="top" alt="photograph evidence">
+        <span class="stage-label left">Photographs</span>
+        <span class="stage-label right" id="lab">Evidence</span>
+        <div class="handle"><span class="handle-grip">&#9666;&#9656;</span></div>
+      </div>
+      <div class="stage-side">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="stage-meta" id="meta"></div>
+      </div>
+    </div>
+    <p class="note">Photographs from the DataCenterHub surveys under CC BY-SA 3.0, and under CC BY-NC-SA 4.0 for Meinong 2016.</p>
+  </div>
+  <figure class="architecture" style="margin-top:2rem">
+    <img src="assets/fig04_comparison.jpg" loading="lazy" alt="Reduction of the grading error and of the ranked probability score of CAEF relative to each of the 23 baseline models.">
+    <p class="caption">Error reduction relative to each baseline model.</p>
+  </figure>
+  <figure class="architecture" style="margin-top:2rem">
+    <img src="assets/fig03_audit.jpg" loading="lazy" alt="Overlap audit: similarity of PEER Hub ImageNet images to reconnaissance windows, keypoint matches of candidate pairs, and a confirmed overlap.">
+    <p class="caption">Overlap audit of PEER Hub ImageNet.</p>
+  </figure>
+  <figure class="architecture" style="margin-top:2rem">
+    <img src="assets/fig02_database.jpg" loading="lazy" alt="Shares of the structural grades and number of photographs per building for the seven surveys.">
+    <p class="caption">Grade shares and photographs per building.</p>
+  </figure>
+</div>
+
+<div class="section reveal" id="data">
+  <h2>Data</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Source</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://doi.org/10.7277/ACX0-DG18" target="_blank" rel="noopener noreferrer">Reinforced concrete building database</a></td><td>Düzce, Bingöl, Pisco, and Haiti surveys</td></tr>
+        <tr><td><a href="https://doi.org/10.7277/Z82F-0728" target="_blank" rel="noopener noreferrer">2015 Nepal earthquake database</a></td><td>Gorkha survey</td></tr>
+        <tr><td><a href="https://doi.org/10.7277/ZFK0-Q384" target="_blank" rel="noopener noreferrer">2016 Ecuador earthquake survey</a></td><td>Ecuador survey</td></tr>
+        <tr><td><a href="https://doi.org/10.7277/P1TB-XC21" target="_blank" rel="noopener noreferrer">2016 Meinong earthquake survey</a></td><td>Meinong survey</td></tr>
+        <tr><td><a href="https://doi.org/10.1177/87552930231211208" target="_blank" rel="noopener noreferrer">2023 Türkiye survey</a></td><td>Test survey</td></tr>
+        <tr><td><a href="https://apps.peer.berkeley.edu/phi-net/" target="_blank" rel="noopener noreferrer">PEER Hub ImageNet</a></td><td>Component classifiers</td></tr>
+        <tr><td><a href="https://doi.org/10.7277/12V8-1K77" target="_blank" rel="noopener noreferrer">1999 Türkiye earthquake survey</a></td><td>Overlap audit</td></tr>
+        <tr><td><a href="https://doi.org/10.5281/zenodo.15120522" target="_blank" rel="noopener noreferrer">IDEA database</a></td><td>Classifier validation</td></tr>
+        <tr><td><a href="https://doi.org/10.17603/ds2-26gf-dn35" target="_blank" rel="noopener noreferrer">FEMA P-2335 visual damage states</a></td><td>Classifier validation</td></tr>
+        <tr><td><a href="https://doi.org/10.17603/ds2-m7fv-q625" target="_blank" rel="noopener noreferrer">2023 Türkiye reconnaissance photographs</a></td><td>Classifier validation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section reveal" id="code">
+  <h2>Code</h2>
+  <div class="callout">The <a href="manual/data/#downloads">predictions of CAEF, the recorded grades, and the overlap audit results</a> are available for download. The code is available in the <a href="https://github.com/twakjira/CAEF">GitHub repository</a>. The <a href="manual/">documentation</a> describes the installation, the grading of a new survey, and the reproduction of the evaluation.</div>
+</div>
+
+<div class="section reveal" id="citation">
+  <h2>Citation</h2>
+  <div class="citation-block">@article{wakjira2026caef,<br>
+&nbsp;&nbsp;title&nbsp;&nbsp;&nbsp;= {Multiple-instance learning anchored to component damage<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;knowledge for structural damage grading of reinforced concrete<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buildings across earthquakes},<br>
+&nbsp;&nbsp;author&nbsp;&nbsp;= {Wakjira, Tadesse G. and Goshu, Hana L.},<br>
+&nbsp;&nbsp;journal&nbsp;= {Under Review},<br>
+&nbsp;&nbsp;year&nbsp;&nbsp;&nbsp;&nbsp;= {2026}<br>
+}</div>
+</div>
+
+<footer>
+  Developed by the <a href="https://www.ai4riselab.com" target="_blank" rel="noopener">AI4RISE Lab</a>
+</footer>
+
+</body>
+</html>

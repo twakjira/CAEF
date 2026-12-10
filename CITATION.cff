@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use CAEF, please cite the paper below."
+title: "CAEF: component-anchored evidence fusion for structural damage grading"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/twakjira/CAEF"
+url: "https://twakjira.github.io/CAEF/"
+authors:
+  - family-names: Wakjira
+    given-names: Tadesse G.
+  - family-names: Goshu
+    given-names: Hana L.
+preferred-citation:
+  type: article
+  title: "Multiple-instance learning anchored to component damage knowledge for structural damage grading of reinforced concrete buildings across earthquakes"
+  authors:
+    - family-names: Wakjira
+      given-names: Tadesse G.
+    - family-names: Goshu
+      given-names: Hana L.
+  journal: "Under Review"
+  year: 2026

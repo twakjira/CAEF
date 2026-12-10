@@ -1,0 +1,14 @@
+/*
+!/docs/
+!/README.md
+!/.gitignore
+/docs/**/*.md
+!/release/
+!/manual/
+!/mkdocs.yml
+!/.readthedocs.yaml
+__pycache__/
+!/LICENSE
+!/CITATION.cff
+/release/build/
+*.egg-info/

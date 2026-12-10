@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Structural damage grading of reinforced concrete buildings from reconnaissance photograph sets" /><link rel="canonical" href="https://twakjira.github.io/CAEF/manual/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>CAEF documentation</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Home";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/CAEF/manual/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> CAEF documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Home</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-repository-provides">What the repository provides</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#results">Results</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#where-to-start">Where to start</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#license">License</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">CAEF documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Home</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="installation/" class="btn btn-neutral float-right" title="Installation">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="caef">CAEF</h1>
+<p>CAEF (component-anchored evidence fusion) grades the structural damage of reinforced concrete buildings from the unordered
+photograph sets collected in post-earthquake reconnaissance surveys. Each building is assigned one of the four grades of the
+survey guideline, namely none, light, moderate, or severe, with collapse merged into severe. The model is designed for an earthquake
+without labeled buildings. The predicted grades of the earthquake are anchored to component damage knowledge transferred from
+PEER Hub ImageNet, while a multiple-instance learning (MIL) branch trained on previous surveys ranks the buildings.</p>
+<p><img alt="Architecture of CAEF" src="https://twakjira.github.io/CAEF/assets/fig01_architecture.jpg" /></p>
+<h2 id="what-the-repository-provides">What the repository provides</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluation code</td>
+<td><code>release/code/hct</code>, <code>release/code/scripts</code></td>
+<td>Feature extraction, component classifiers, nested leave-one-earthquake-out evaluation, statistical tests, and retraining of the deployment model</td>
+</tr>
+<tr>
+<td>Input files</td>
+<td><code>release/data</code>, <code>release/audit</code>, <code>release/model</code></td>
+<td>Building and photograph lists, PEER Hub ImageNet exclusion lists, and settings of the deployment model</td>
+</tr>
+<tr>
+<td>Predictions and audit results</td>
+<td><a href="data/#downloads">Downloads</a></td>
+<td>Grade probabilities of CAEF, recorded grades, and overlap audit results, downloadable from the project page</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results">Results</h2>
+<p>In leave-one-earthquake-out cross-validation on 724 graded buildings from seven earthquakes, with nested hyperparameter
+selection, CAEF reached a quadratic weighted kappa (QWK) of 0.696. The QWK was significantly higher than that of every one of
+the 23 baseline models, and the grading error (one minus QWK) was at least 15.4% lower. The ranked probability score of the
+grade probabilities was at least 10.1% lower than that of every baseline model. On the 2023 Türkiye survey, evaluated without
+any setting selected on the survey, CAEF achieved the highest QWK among the 24 models (0.661).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">QWK</th>
+<th style="text-align: right;">Ranked probability score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAEF</td>
+<td style="text-align: right;">0.696</td>
+<td style="text-align: right;">0.135</td>
+</tr>
+<tr>
+<td>CLAM-SB (EM)</td>
+<td style="text-align: right;">0.641</td>
+<td style="text-align: right;">0.152</td>
+</tr>
+<tr>
+<td>CLAM-SB</td>
+<td style="text-align: right;">0.623</td>
+<td style="text-align: right;">0.150</td>
+</tr>
+<tr>
+<td>PEER Hub ImageNet probe</td>
+<td style="text-align: right;">0.616</td>
+<td style="text-align: right;">0.150</td>
+</tr>
+<tr>
+<td>Gated attention MIL (EM)</td>
+<td style="text-align: right;">0.615</td>
+<td style="text-align: right;">0.156</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+<li><a href="installation/">Installation</a> sets up the environment.</li>
+<li><a href="method/">Method</a> summarizes the model.</li>
+<li><a href="reproduce/">Reproducing the results</a> lists the steps from the public data to the main results.</li>
+<li><a href="data/">Data and released files</a> describes the data sources, terms of use, and file formats.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>The source code is released under the MIT License. The derived data are provided for non-commercial use
+with attribution under CC BY-NC-SA 4.0, following the terms of the data sources listed in
+<a href="data/">Data and released files</a>.</p>
+<h2 id="citation">Citation</h2>
+<pre class="highlight"><code class="language-bibtex">@article{wakjira2026caef,
+  title   = {Multiple-instance learning anchored to component damage knowledge for structural damage grading of reinforced concrete buildings across earthquakes},
+  author  = {Wakjira, Tadesse G. and Goshu, Hana L.},
+  journal = {Under Review},
+  year    = {2026}
+}</code></pre>
+<p>The project page is available at <a href="https://twakjira.github.io/CAEF/">twakjira.github.io/CAEF</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="installation/" class="btn btn-neutral float-right" title="Installation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+      <span><a href="installation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-10 01:28:38.969481+00:00
+-->

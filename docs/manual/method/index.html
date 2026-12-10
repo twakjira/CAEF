@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/CAEF/manual/method/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Method - CAEF documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Method";
+        var mkdocs_page_input_path = "method.md";
+        var mkdocs_page_url = "/CAEF/manual/method/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CAEF documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Method</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#component-evidence">Component evidence</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#anchored-transfer-branch">Anchored transfer branch</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#supervised-mil-branch">Supervised MIL branch</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#event-centering-and-fusion">Event centering and fusion</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ordinal-output">Ordinal output</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#code">Code</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CAEF documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Method</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../installation/" class="btn btn-neutral float-left" title="Installation"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reproduce/" class="btn btn-neutral float-right" title="Reproducing the results">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="method">Method</h1>
+<p>CAEF grades every building <span class="arithmatex">\(b\)</span> of an earthquake <span class="arithmatex">\(e\)</span> from its photograph set <span class="arithmatex">\(\mathcal{X}_b\)</span>. The grade has the values none
+(<span class="arithmatex">\(y=0\)</span>), light (<span class="arithmatex">\(y=1\)</span>), moderate (<span class="arithmatex">\(y=2\)</span>), and severe (<span class="arithmatex">\(y=3\)</span>). The model predicts the exceedance probabilities
+<span class="arithmatex">\(P(y_b\geq k)\)</span> for <span class="arithmatex">\(k=1,2,3\)</span>.</p>
+<h2 id="component-evidence">Component evidence</h2>
+<p>Each photograph is encoded into 3,200 features with the fixed DINOv2 ViT-L/14 encoder with four register tokens at
+<span class="arithmatex">\(224\times224\)</span> pixels and the fixed SigLIP so400m encoder at <span class="arithmatex">\(384\times384\)</span> pixels. The DINOv2 part concatenates the class
+token with the mean patch token. A multinomial logistic regression trained on the damage level
+task of PEER Hub ImageNet predicts the probabilities <span class="arithmatex">\(\pi_{b,i,j}\)</span> of the levels undamaged, minor, moderate, and heavy. The
+photograph exceedance probability for threshold <span class="arithmatex">\(k\)</span> is</p>
+<div class="arithmatex">\[
+p_{b,i,k}=\sum_{j=k}^{3}\pi_{b,i,j}.
+\]</div>
+<h2 id="anchored-transfer-branch">Anchored transfer branch</h2>
+<p>For each threshold, the photograph probabilities of a building are sorted, and the quantile <span class="arithmatex">\(Q_{b,k}(q)\)</span> at level <span class="arithmatex">\(q\)</span> is
+interpolated at the positions <span class="arithmatex">\((\ell-0.5)/n_b\)</span>, where <span class="arithmatex">\(\ell\)</span> is the rank of the photograph. The anchored logit is</p>
+<div class="arithmatex">\[
+a_{b,k}=\log\frac{Q_{b,k}(q)}{1-Q_{b,k}(q)}.
+\]</div>
+<p>A quantile level close to one reproduces the survey rule of the most damaged elements, while a level below one requires damage
+in a share of the photographs. The quantile limits the effect of a few photographs with incorrect probabilities, preserves the
+ordering <span class="arithmatex">\(a_{b,1}\geq a_{b,2}\geq a_{b,3}\)</span>, and is evaluated at positions relative to the number of photographs.</p>
+<h2 id="supervised-mil-branch">Supervised MIL branch</h2>
+<p>An MIL model trained on the graded buildings of previous earthquakes maps the photograph features of a building to three
+logits <span class="arithmatex">\(m_{b,k}\)</span>. The loss is the binary cross-entropy summed over the three thresholds. In this study, the MIL model, its
+width, and the number of training epochs were selected for each test earthquake by nested cross-validation, with six
+candidate MIL models.</p>
+<h2 id="event-centering-and-fusion">Event centering and fusion</h2>
+<p>A model trained on previous surveys learns their grade distribution. In a new earthquake, a change in the grade distribution
+adds a constant offset to the logits of every building. CAEF removes any such offset by centering the supervised logits within the earthquake before the
+fusion. The fused logit is given by:</p>
+<div class="arithmatex">\[
+z_{b,k}=a_{b,k}+\lambda\left(m_{b,k}-\frac{1}{|\mathcal{B}_e|}\sum_{b'\in\mathcal{B}_e}m_{b',k}\right).
+\]</div>
+<p>As a result, the mean fused logit of the earthquake equals the mean anchored logit, determined by the component evidence
+in the photographs of that earthquake at the selected quantile level. No grade of the new earthquake is required.</p>
+<h2 id="ordinal-output">Ordinal output</h2>
+<p>The three fused logits are sorted in decreasing order, the exceedance probabilities are <span class="arithmatex">\(P(y_b\geq k)=\sigma(z_{b,(k)})\)</span>, and
+the grade probabilities are the differences between consecutive exceedance probabilities. The predicted grade is the median of
+the predicted grade distribution, given by:</p>
+<div class="arithmatex">\[
+\hat{y}_b=\sum_{k=1}^{3}\mathbb{I}\left(P(y_b\geq k)&gt;0.5\right).
+\]</div>
+<h2 id="code">Code</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Photograph features</td>
+<td><code>caef.Encoder</code></td>
+</tr>
+<tr>
+<td>Damage level probabilities and exceedance probabilities</td>
+<td><code>caef.CAEF.photo_levels</code>, <code>caef.CAEF.photo_exceedance</code></td>
+</tr>
+<tr>
+<td>Quantile and anchored logits</td>
+<td><code>hct.model.weighted_quantile</code>, <code>hct.model.anchored_logits</code></td>
+</tr>
+<tr>
+<td>MIL models</td>
+<td><code>hct.baselines.REGISTRY</code></td>
+</tr>
+<tr>
+<td>Event centering and fusion</td>
+<td><code>caef.CAEF.grade</code>, <code>run_hct.event_center</code></td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../installation/" class="btn btn-neutral float-left" title="Installation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../reproduce/" class="btn btn-neutral float-right" title="Reproducing the results">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../installation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../reproduce/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
